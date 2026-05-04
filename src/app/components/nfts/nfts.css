@@ -1,0 +1,328 @@
+:root {
+  --venom: #00ffcc;
+  --legendary: #bc13fe;
+  --rare: #00d2ff;
+  --bg-black: #050505;
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 150px 0;
+}
+
+.loader {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  background: transparent;
+  border-radius: 50%;
+  box-shadow: inset 0px 0px 12px rgba(0, 255, 204, 0.2);
+  border: 1px solid rgba(0, 255, 204, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.loader::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  background: transparent;
+  border: 1px solid rgba(0, 255, 204, 0.1);
+  border-radius: 50%;
+}
+
+.loader::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 255, 204, 0.4);
+}
+
+.loader span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  transform-origin: top left;
+  animation: radar81 2s linear infinite;
+  box-shadow: -25px -75px 30px -50px #00ffcc;
+  border-top: 2px solid #00ffcc;
+}
+
+@keyframes radar81 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px #00ffcc;
+  animation: fly 20s linear infinite;
+}
+
+#dot-1 { --dot-start-top: 100px; --dot-start-left: 140px; --dot-end-top: 130px; --dot-end-left: 20px; }
+#dot-2 { --dot-start-top: 100px; --dot-start-left: 0px; --dot-end-top: -3px; --dot-end-left: 90px; }
+#dot-3 { --dot-start-top: 100px; --dot-start-left: 105px; --dot-end-top: 18px; --dot-end-left: 18px; }
+#dot-4 { --dot-start-top: 110px; --dot-start-left: 150px; --dot-end-top: 140px; --dot-end-left: 30px; }
+#dot-5 { --dot-start-top: -5px; --dot-start-left: 85px; --dot-end-top: 125px; --dot-end-left: 120px; }
+
+@keyframes fly {
+  0% { top: var(--dot-start-top); left: var(--dot-start-left); opacity: 0; }
+  10%, 90% { opacity: 1; }
+  100% { top: var(--dot-end-top); left: var(--dot-end-left); opacity: 0; }
+}
+
+.nft-page-container {
+  display: flex;
+  min-height: 100vh;
+  background: var(--bg-black);
+  padding: 100px 80px;
+  gap: 60px;
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(0, 255, 204, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 100% 100%, rgba(0, 138, 109, 0.05) 0%, transparent 50%);
+}
+
+.sidebar-filters {
+  width: 320px;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(0, 255, 204, 0.1);
+  border-radius: 20px;
+  padding: 40px;
+  height: fit-content;
+  position: sticky;
+  top: 60px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+}
+
+.filter-header {
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.search-icon img {
+  width: 18px;
+  height: 18px;
+  opacity: 0.6;
+  filter: invert(1);
+}
+
+.filter-header input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 15px 15px 15px 48px;
+  color: #fff;
+  font-family: inherit;
+  outline: none;
+  transition: 0.3s;
+}
+
+.filter-header input:focus {
+  border-color: var(--venom);
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.1);
+}
+
+.filter-group {
+  margin-bottom: 30px;
+}
+
+.filter-group h4 {
+  color: var(--venom);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+  opacity: 0.8;
+}
+
+.filter-group select {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 14px;
+  cursor: pointer;
+  appearance: none;
+  outline: none;
+}
+
+.price-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  font-size: 0.85rem;
+  color: #fff;
+}
+
+.highlight {
+  color: var(--venom);
+  font-weight: 800;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--venom);
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.content-area {
+  flex: 1;
+}
+
+.nft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 50px;
+}
+
+app-card {
+  display: block;
+}
+
+.nft-card {
+  position: relative;
+  background: #0a0a0a;
+  border-radius: 15px;
+  padding: 12px;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.15), inset 0 0 10px rgba(0, 210, 255, 0.05);
+  border: 1.5px solid rgba(0, 210, 255, 0.2);
+}
+
+.nft-card.legendary {
+  box-shadow: 0 0 20px rgba(188, 19, 254, 0.2), inset 0 0 15px rgba(188, 19, 254, 0.05);
+  border-color: rgba(188, 19, 254, 0.3);
+}
+
+.nft-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+  border-color: var(--venom);
+}
+
+.nft-image-container {
+  width: 100%;
+  aspect-ratio: 1/1;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.nft-image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.nft-info {
+  padding: 10px 5px;
+}
+
+.nft-name {
+  font-weight: 800;
+  font-size: 20px;
+  color: #fff;
+  margin: 0 0 5px 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.collection-name {
+  color: var(--venom);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 15px;
+  opacity: 0.8;
+  display: block;
+}
+
+.traits-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trait {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+  display: flex;
+  justify-content: space-between;
+}
+
+.trait span:last-child {
+  color: #fff;
+  font-weight: 500;
+}
+
+.price-section {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.price-value {
+  font-size: 18px;
+  font-weight: 900;
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--venom);
+}
+
+
+@media (max-width: 1200px) {
+  .nft-page-container {
+    padding: 40px 20px;
+    flex-direction: column;
+  }
+  .sidebar-filters {
+    width: 100%;
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 768px){
+    .nft-page-container{
+        padding: 60px;
+    }
+}

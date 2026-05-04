@@ -1,0 +1,28 @@
+<div class="card">
+
+  <div class="image-wrapper">
+    <img [src]="nft.image" alt="{{ nft.name }}">
+    <span class="rarity" [ngClass]="nft.rarity">
+      {{ nft.rarity }}
+    </span>
+  </div>
+
+  <div class="info">
+    <h3>{{ nft.name }}</h3>
+    <p class="collection">{{ nft.collection }}</p>
+
+    <div class="attributes">
+      <span 
+        *ngFor="let attr of nft.attributes" 
+        class="attr">
+        {{ attr.trait }}: {{ attr.value }}
+      </span>
+    </div>
+
+    <div class="bottom">
+      <span class="price">{{ nft.price }} VENOM</span>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,31 @@
+<header class="header">
+  <div class="logo-container" routerLink="/" (click)="closeAll()">
+    <img src="https://avatars.githubusercontent.com/u/104076707?s=280&v=4" alt="Logo" class="logo-img" />
+    <span class="logo-text">VENOM</span>
+  </div>
+
+  <input type="checkbox" id="checkbox" #menuToggle>
+  <label for="checkbox" class="toggle">
+    <div class="bars" id="bar1"></div>
+    <div class="bars" id="bar2"></div>
+    <div class="bars" id="bar3"></div>
+  </label>
+
+  <nav class="nav">
+    <a routerLink="/" class="nav-link" (click)="menuToggle.checked = false; closeAll()">Home</a>
+    
+    <div class="dropdown" [class.mobile-open]="isEcosystemOpen">
+      <span class="drop-btn" (click)="toggleEcosystem($event)">
+        Ecosystem <span class="arrow">▾</span>
+      </span>
+      <div class="dropdown-content">
+        <a routerLink="/venom-art" (click)="menuToggle.checked = false; closeAll()">Venom Art</a>
+        <a routerLink="/venom-game" (click)="menuToggle.checked = false; closeAll()">Venom Game</a>
+      </div>
+    </div>
+
+    <a routerLink="/nfts" class="nav-link" (click)="menuToggle.checked = false; closeAll()">NFTs</a>
+    <a routerLink="/gaming" class="nav-link" (click)="menuToggle.checked = false; closeAll()">Gaming</a>
+    <a routerLink="/about" class="nav-link" (click)="menuToggle.checked = false; closeAll()">About</a>
+  </nav>
+</header>

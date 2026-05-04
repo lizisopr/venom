@@ -1,0 +1,56 @@
+<div class="nft-page-container">
+  <aside class="sidebar-filters">
+    <div class="filter-header">
+      <i class="search-icon"><img src="https://cdn-icons-png.flaticon.com/128/751/751463.png"></i>
+      <input type="text" placeholder="Search NFTs..." (input)="onSearch($event)">
+    </div>
+
+    <div class="filter-group">
+      <h4>Collection</h4>
+      <select (change)="onCollectionChange($event)">
+        <option value="All">All Collections</option>
+        <option value="Venom Apes">Venom Apes</option>
+        <option value="Mutant Ape Yacht Club">Mutant Ape</option>
+        <option value="Azuki">Azuki</option>
+        <option value="Bored Ape Yacht Club">Bored Ape</option>
+        <option value="CryptoPunks">CryptoPunks</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <h4>Rarity</h4>
+      <select (change)="onRarityChange($event)">
+        <option value="All">All Rarity</option>
+        <option value="Legendary">Legendary</option>
+        <option value="Epic">Epic</option>
+        <option value="Rare">Rare</option>
+      </select>
+    </div>
+
+    <div class="filter-group price-slider">
+      <div class="price-info">
+        <span>Max Price</span>
+        <span class="highlight">{{priceFilter$ | async}} VENOM</span>
+      </div>
+      <input type="range" min="0" max="200" [value]="priceFilter$ | async" (input)="onPriceChange($event)">
+    </div>
+  </aside>
+
+  <main class="content-area">
+    <div *ngIf="nfts$ | async as nfts; else loading" class="nft-grid">
+      <app-card *ngFor="let nft of nfts" [nft]="nft"></app-card>
+    </div>
+<ng-template #loading>
+  <div class="loading-container">
+    <div class="loader">
+      <span></span>
+      <div id="dot-1" class="dot"></div>
+      <div id="dot-2" class="dot"></div>
+      <div id="dot-3" class="dot"></div>
+      <div id="dot-4" class="dot"></div>
+      <div id="dot-5" class="dot"></div>
+    </div>
+  </div>
+</ng-template>
+  </main>
+</div>
