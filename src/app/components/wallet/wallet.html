@@ -21,14 +21,14 @@
         <h3>My wallet</h3>
         <div class="address-box" (click)="copyAddress()">
           <span>Address</span>
-          <span class="address-text">{{ walletData?.address }}</span>
+          <span class="address-text">{{ walletData.address }}</span>
           <span class="copy-icon">🗐</span>
         </div>
-        <p class="wallet-type">Type: {{ walletData?.type }}</p>
+        <p class="wallet-type">Type: {{ walletData.type }}</p>
       </div>
       <div class="card-balance">
         <h1>
-          {{ walletData?.balance | number:'1.2-2' }} 
+          {{ walletData.balance | number:'1.2-2' }} 
           <span class="currency-symbol">
             <img src="https://avatars.githubusercontent.com/u/104076707?s=280&v=4" alt="Venom">
           </span>
@@ -40,7 +40,7 @@
       <div class="stat-box">
         <div class="stat-icon">⟶</div>
         <div class="stat-info">
-          <h3>{{ walletData?.totalTransactions }}</h3>
+          <h3>{{ walletData.totalTransactions }}</h3>
           <p>Total Transactions</p>
         </div>
       </div>
@@ -49,7 +49,7 @@
         <div class="stat-icon">↓</div>
         <div class="stat-info">
           <h3 class="crypto-value">
-            +{{ walletData?.avgDeposit | number:'1.2-2' }} 
+            +{{ walletData.avgDeposit | number:'1.2-2' }} 
             <span class="inline-logo">
               <img src="https://avatars.githubusercontent.com/u/104076707?s=280&v=4" alt="Venom">
             </span>
@@ -62,7 +62,7 @@
         <div class="stat-icon">↑</div>
         <div class="stat-info">
           <h3 class="crypto-value">
-            -{{ walletData?.avgWithdraw | number:'1.2-2' }} 
+            -{{ walletData.avgWithdraw | number:'1.2-2' }} 
             <span class="inline-logo">
               <img src="https://avatars.githubusercontent.com/u/104076707?s=280&v=4" alt="Venom">
             </span>
@@ -74,7 +74,7 @@
       <div class="stat-box">
         <div class="stat-icon">𐃯</div>
         <div class="stat-info">
-          <h3>{{ walletData?.predicate }}</h3>
+          <h3>{{ walletData.predicate }}</h3>
           <p>Wallet Predicate</p>
         </div>
       </div>
