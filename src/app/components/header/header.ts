@@ -1,20 +1,22 @@
-import { Component } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+import { AuthService } from '../../service/auth';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterModule],
+  imports: [RouterModule, CommonModule],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
 export class Header {
-  closeMenu(toggle: HTMLInputElement) {
-    if (toggle.checked) {
-      toggle.checked = false;
-    }
-  }
+private authService = inject(AuthService);
 
   isEcosystemOpen = false;
+
+  get isLoggedIn(): boolean {
+    return this.authService.isLoggedIn();
+  }
 
   toggleEcosystem(event: Event) {
     if (window.innerWidth <= 768) {

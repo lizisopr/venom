@@ -1,1 +1,125 @@
-<p>faq works!</p>
+<section class="about-container">
+  
+  <div class="header-section">
+    <h1>about us</h1>
+    <p class="intro-text">
+      We are a creative collective of Web3 producers, smart contract developers, and marketing specialists dedicated to scaling the Venom Network.
+    </p>
+  </div>
+
+  <div class="process-wrapper">
+    
+    <svg class="venom-line-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+      <defs>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="12" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      
+      <path d="M 1200 0 C 1400 300, 200 200, 100 600 C 50 900, 800 950, 1000 950" class="base-path"/>
+      <path id="animatedPath" d="M 1200 0 C 1400 300, 200 200, 100 600 C 50 900, 800 950, 1000 950" class="draw-path" filter="url(#glow)"/>
+    </svg>
+
+    <div class="step-item step-1">
+      <div class="step-marker">01.</div>
+      <div class="step-content">
+        <h3>Market Analysis</h3>
+        <p>We analyze Venom TVL, wallet growth, and volume trends to find the perfect launch window for your NFT collection.</p>
+      </div>
+    </div>
+
+    <div class="step-item step-2">
+      <div class="step-marker">02.</div>
+      <div class="step-content">
+        <h3>Venom Architecture</h3>
+        <p>Designing dynamic traits, metadata, and optimizing asynchronous smart contracts specifically for Venom's TVM.</p>
+      </div>
+    </div>
+
+    <div class="step-item step-3">
+      <div class="step-marker">03.</div>
+      <div class="step-content">
+        <h3>NFT Drop Strategy</h3>
+        <p>Creating interactive minting pages, native wallet integrations, and high-fidelity 3D artwork that stands out in the ecosystem.</p>
+      </div>
+    </div>
+
+    <div class="step-item step-4">
+      <div class="step-marker">04.</div>
+      <div class="step-content">
+        <h3>Tokenomics & Fees</h3>
+        <p>Transparent listing models with ultralow gas fees, structured royalties, and absolute compatibility with VENOM tokens.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="faq-page" >
+  <div class="glow-overlay"></div>
+  <div class="faq-container">
+    <h2 class="title">VENOM FAQ</h2>
+    
+    <div class="faq-wrapper">
+      <div class="faq-column">
+        <div class="faq-item" #f1 (mouseenter)="f1.classList.add('active')" (mouseleave)="f1.classList.remove('active')">
+          <div class="faq-question">What is Venom Network? <span class="icon"></span></div>
+          <div class="faq-answer"><p>A multi-layer blockchain for scalable dApps.</p></div>
+          <div class="line t"></div><div class="line r"></div><div class="line b"></div><div class="line l"></div>
+        </div>
+        <div class="faq-item" #f2 (mouseenter)="f2.classList.add('active')" (mouseleave)="f2.classList.remove('active')">
+          <div class="faq-question">How to buy NFTs? <span class="icon"></span></div>
+          <div class="faq-answer"><p>Connect your Venom Wallet and use VENOM tokens.</p></div>
+          <div class="line t"></div><div class="line r"></div><div class="line b"></div><div class="line l"></div>
+        </div>
+        <div class="faq-item" #f3 (mouseenter)="f3.classList.add('active')" (mouseleave)="f3.classList.remove('active')">
+          <div class="faq-question">Is it secure? <span class="icon"></span></div>
+          <div class="faq-answer"><p>Yes, it uses PoS consensus and security protocols.</p></div>
+          <div class="line t"></div><div class="line r"></div><div class="line b"></div><div class="line l"></div>
+        </div>
+        <div class="faq-item" #f4 (mouseenter)="f4.classList.add('active')" (mouseleave)="f4.classList.remove('active')">
+          <div class="faq-question">What is VENOM token? <span class="icon"></span></div>
+          <div class="faq-answer"><p>The native currency for fees and staking.</p></div>
+          <div class="line t"></div><div class="line r"></div><div class="line b"></div><div class="line l"></div>
+        </div>
+        <div class="faq-item" #f5 (mouseenter)="f5.classList.add('active')" (mouseleave)="f5.classList.remove('active')">
+          <div class="faq-question">How to set up a wallet? <span class="icon"></span></div>
+          <div class="faq-answer"><p>Download the Venom Wallet extension or app.</p></div>
+          <div class="line t"></div><div class="line r"></div><div class="line b"></div><div class="line l"></div>
+        </div>
+      </div>
+
+      <div class="faq-column">
+        <div class="faq-item" #f6 (mouseenter)="f6.classList.add('active')" (mouseleave)="f6.classList.remove('active')">
+          <div class="faq-question">What are the fees? <span class="icon"></span></div>
+          <div class="faq-answer"><p>Venom offers ultra-low transaction costs.</p></div>
+          <div class="line t"></div><div class="line r"></div><div class="line b"></div><div class="line l"></div>
+        </div>
+        <div class="faq-item" #f7 (mouseenter)="f7.classList.add('active')" (mouseleave)="f7.classList.remove('active')">
+          <div class="faq-question">What is Sharding? <span class="icon"></span></div>
+          <div class="faq-answer"><p>Technology for processing millions of TPS.</p></div>
+          <div class="line t"></div><div class="line r"></div><div class="line b"></div><div class="line l"></div>
+        </div>
+        <div class="faq-item" #f8 (mouseenter)="f8.classList.add('active')" (mouseleave)="f8.classList.remove('active')">
+          <div class="faq-question">Can I build dApps? <span class="icon"></span></div>
+          <div class="faq-answer"><p>Yes, using the T-Sol language.</p></div>
+          <div class="line t"></div><div class="line r"></div><div class="line b"></div><div class="line l"></div>
+        </div>
+        <div class="faq-item" #f9 (mouseenter)="f9.classList.add('active')" (mouseleave)="f9.classList.remove('active')">
+          <div class="faq-question">Where is the explorer? <span class="icon"></span></div>
+          <div class="faq-answer"><p>Track assets on the Venom Scan explorer.</p></div>
+          <div class="line t"></div><div class="line r"></div><div class="line b"></div><div class="line l"></div>
+        </div>
+        <div class="faq-item" #f10 (mouseenter)="f10.classList.add('active')" (mouseleave)="f10.classList.remove('active')">
+          <div class="faq-question">Is it open source? <span class="icon"></span></div>
+          <div class="faq-answer"><p>Most components are open for developers.</p></div>
+          <div class="line t"></div><div class="line r"></div><div class="line b"></div><div class="line l"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

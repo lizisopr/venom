@@ -1,0 +1,103 @@
+<div class="backkkk">
+  <div class="grid-overlay"></div>
+
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <div class="cyber-light light1"></div>
+  <div class="cyber-light light2"></div>
+  <div class="vignette"></div>
+
+  <div class="registration-layout">
+    
+    <div class="info-side">
+      <h2 class="info-headline">Access Venom Node</h2>
+      
+      <div class="system-status-box">
+        <div class="status-header">
+          <span class="status-dot pulsed"></span>
+          <span class="status-title">NETWORK ONLINE</span>
+        </div>
+        <div class="status-metrics">
+          <div class="metric-line">
+            <span class="m-label">Node Status:</span>
+            <span class="m-val active-text">Operational</span>
+          </div>
+          <div class="metric-line">
+            <span class="m-label">Block Height:</span>
+            <span class="m-val">#4,892,102</span>
+          </div>
+          <div class="metric-line">
+            <span class="m-label">Gas Price:</span>
+            <span class="m-val market-text">Optimal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="security-notice">
+        <div class="notice-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512">
+            <path d="M144 144v48H304V144c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192V144C80 64.5 144.5 0 224 0s144 64.5 144 144v48h16c35.3 0 64 28.7 64 64V448c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V256c0-35.3 28.7-64 64-64H80z"/>
+          </svg>
+        </div>
+        <p class="notice-text">Ensure you are visiting the official domain to protect your cryptographic keys.</p>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <h1 class="shining-title">LOGIN</h1>
+
+      <form #loginForm="ngForm" (ngSubmit)="onLogin(loginForm.value)">
+
+        <div class="input-container full-width">
+          <input
+            type="email"
+            name="email"
+            ngModel
+            required
+            placeholder="Email Address"
+          >
+          <span class="line"></span>
+        </div>
+
+        <div class="input-container full-width">
+          <input
+            type="password"
+            name="password"
+            ngModel
+            required
+            placeholder="Password"
+          >
+          <span class="line"></span>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-box">
+          {{ errorMessage }}
+        </div>
+
+        <button
+          type="submit"
+          class="venom-btn"
+          [disabled]="loginForm.invalid || loading"
+        >
+          <span>
+            {{ loading ? 'CONNECTING...' : 'INITIALIZE LOGIN' }}
+          </span>
+          <div class="btn-glow"></div>
+        </button>
+
+      </form>
+
+      <div class="auth-footer">
+        <a routerLink="/register" class="cyber-link">
+          CREATE ACCOUNT
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>

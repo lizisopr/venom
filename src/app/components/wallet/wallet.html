@@ -1,0 +1,124 @@
+<div class="wallet-container">
+  
+  <div class="header-section">
+    <div class="title-wrapper">
+      <span class="indicator-bar"></span>
+      <h2>Wallet Details</h2>
+    </div>
+    <div class="header-actions">
+      <select class="time-filter">
+        <option>This Year</option>
+      </select>
+      <button class="download-btn">
+        <span class="icon">↓</span> Download Info
+      </button>
+    </div>
+  </div>
+
+  <div class="main-dashboard">
+    <div class="crypto-card">
+      <div class="card-header">
+        <h3>My wallet</h3>
+        <div class="address-box" (click)="copyAddress()">
+          <span>Address</span>
+          <span class="address-text">{{ walletData?.address }}</span>
+          <span class="copy-icon">🗐</span>
+        </div>
+        <p class="wallet-type">Type: {{ walletData?.type }}</p>
+      </div>
+      <div class="card-balance">
+        <h1>
+          {{ walletData?.balance | number:'1.2-2' }} 
+          <span class="currency-symbol">
+            <img src="https://avatars.githubusercontent.com/u/104076707?s=280&v=4" alt="Venom">
+          </span>
+        </h1>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-icon">⟶</div>
+        <div class="stat-info">
+          <h3>{{ walletData?.totalTransactions }}</h3>
+          <p>Total Transactions</p>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon">↓</div>
+        <div class="stat-info">
+          <h3 class="crypto-value">
+            +{{ walletData?.avgDeposit | number:'1.2-2' }} 
+            <span class="inline-logo">
+              <img src="https://avatars.githubusercontent.com/u/104076707?s=280&v=4" alt="Venom">
+            </span>
+          </h3>
+          <p>Avg Deposit</p>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon">↑</div>
+        <div class="stat-info">
+          <h3 class="crypto-value">
+            -{{ walletData?.avgWithdraw | number:'1.2-2' }} 
+            <span class="inline-logo">
+              <img src="https://avatars.githubusercontent.com/u/104076707?s=280&v=4" alt="Venom">
+            </span>
+          </h3>
+          <p>Avg Withdraw</p>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon">𐃯</div>
+        <div class="stat-info">
+          <h3>{{ walletData?.predicate }}</h3>
+          <p>Wallet Predicate</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="history-section">
+    <div class="history-header">
+      <div class="title-wrapper">
+        <span class="indicator-bar"></span>
+        <h2>Transaction History</h2>
+      </div>
+      <div class="history-controls">
+        <button class="control-btn active">☰</button>
+        <button class="control-btn">⇅ Sort</button>
+        <button class="control-btn">Y Filter</button>
+      </div>
+    </div>
+
+    <div class="history-grid">
+      <div class="history-item" *ngFor="let tx of transactions">
+        <div class="tx-meta">
+          <span class="tx-date">{{ tx.date }}</span>
+          <span class="status-badge" [ngClass]="tx.status.toLowerCase().replace(' ', '-')">
+            {{ tx.status }}
+          </span>
+        </div>
+        <div class="tx-details">
+          <div class="tx-type-box">
+            <p class="label">Type</p>
+            <p class="value">{{ tx.type }}</p>
+          </div>
+          <div class="tx-amount-box">
+            <p class="label">Amount</p>
+            <p class="value crypto-value" [ngClass]="{'positive': tx.type === 'Deposit', 'negative': tx.type !== 'Deposit'}">
+              {{ tx.type === 'Deposit' ? '+' : '-' }}{{ tx.amount | number:'1.2-2' }} 
+              <span class="inline-logo">
+                <img src="https://avatars.githubusercontent.com/u/104076707?s=280&v=4" alt="Venom">
+              </span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

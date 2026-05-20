@@ -1,0 +1,79 @@
+<div class="details-container" *ngIf="nft$ | async as nft">
+  <div class="navigation">
+    <button routerLink="/nfts" class="back-btn">← Back to Market</button>
+  </div>
+
+  <div class="details-layout">
+    <div class="visual-column">
+      <div class="image-card">
+        <img [src]="nft.image" [alt]="nft.name">
+        <div class="rarity-badge" [ngClass]="nft.rarity">{{ nft.rarity }}</div>
+      </div>
+
+      <div class="details-box" *ngIf="nft.blockchain">
+        <h3>Chain Info</h3>
+        <div class="data-row">
+          <span>Network</span>
+          <span>{{ nft.blockchain.network }}</span>
+        </div>
+        <div class="data-row">
+          <span>Standard</span>
+          <span>{{ nft.blockchain.token_standard }}</span>
+        </div>
+        <div class="data-row">
+          <span>Contract</span>
+          <span class="address">{{ nft.blockchain.contract_address }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="header-info">
+        <p class="collection-title">{{ nft.collection }}</p>
+        <h1>{{ nft.name }}</h1>
+        <p class="owner-info" *ngIf="nft.owner">
+          Owned by <span class="highlight">{{ nft.owner }}</span>
+        </p>
+      </div>
+
+      <div class="stats-grid" *ngIf="nft.stats">
+        <div class="stat-item">
+          <span class="label">Rarity Rank</span>
+          <span class="value">#{{ nft.stats.rank }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">Total Supply</span>
+          <span class="value">{{ nft.stats.total_supply }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">Floor Price</span>
+          <span class="value">{{ nft.stats.floor_price }} {{ nft.currency }}</span>
+        </div>
+      </div>
+
+      <div class="price-section">
+        <span class="label">Current Price</span>
+        <div class="price-wrapper">
+          <span class="amount">{{ nft.price }}</span>
+          <span class="unit">{{ nft.currency || 'VENOM' }}</span>
+        </div>
+        <button class="buy-btn">Buy Now</button>
+      </div>
+
+      <div class="description-section" *ngIf="nft.description">
+        <h3>Description</h3>
+        <p>{{ nft.description }}</p>
+      </div>
+
+      <div class="attributes-section">
+        <h3>Attributes</h3>
+        <div class="attributes-grid">
+          <div class="attribute-box" *ngFor="let attr of nft.attributes">
+            <span class="trait">{{ attr.trait }}</span>
+            <span class="value">{{ attr.value }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

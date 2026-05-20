@@ -1,1 +1,128 @@
-<p>venom-art works!</p>
+<div class="venom-scope">
+  <div class="bg"></div>
+  <div class="overlay"></div>
+
+  <div class="content-wrapper">
+    <div class="collection-tabs">
+      <div *ngFor="let item of (nftsByCollection$ | async) | keyvalue" 
+           class="tab-item" 
+           [class.active]="activeTab === item.key"
+           (click)="selectCollection(item.key)">
+        {{ item.key.split('-').join(' ') | titlecase }}
+      </div>
+    </div>
+
+    <div *ngIf="!selectedCollection" class="nft-main-grid">
+      <ng-container *ngFor="let item of (nftsByCollection$ | async) | keyvalue">
+        <div class="simple-card" *ngIf="activeTab === item.key" (click)="openAlbum(item.value)">
+          <div class="img-holder">
+            <img [src]="item.value[0].image">
+          </div>
+          <div class="card-label">
+            <span>{{ item.key.split('-').join(' ') | titlecase }}</span>
+            <small>{{ item.value.length }} NFTs</small>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="features-section" *ngIf="!selectedCollection">
+      <div class="features-left">
+        <h2>Key Features</h2>
+        <p>Discover the unique possibilities of our NFT ecosystem. Manage, trade, and showcase your digital assets with ease.</p>
+        <a routerLink="/faq" class="learn-more-btn">Learn More</a>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="f-icon">🗫</div>
+          <h3>Aggregate</h3>
+          <p>See what you can do within the platform</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">➤</div>
+          <h3>Sell</h3>
+          <p>NFT collection for free sell within design and mint</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">⛃⛂</div>
+          <h3>Buy</h3>
+          <p>NFT aggregator and large marketplaces</p>
+        </div>
+        <div class="feature-card">
+          <div class="f-icon">🗳</div>
+          <h3>Send</h3>
+          <p>Users united by one simple convenient interface</p>
+        </div>
+      </div>
+    </div>
+
+<div class="partners-section" *ngIf="!selectedCollection">
+      <h2 class="section-title">Our Collections</h2>
+      <div class="logo-track">
+        <div class="partner-item">
+          <div class="partner-logo">
+            <img src="https://images.cryptorank.io/coins/azuki1679295980859.png" alt="Azuki">
+          </div>
+          <span>Azuki</span>
+        </div>
+        
+        <div class="partner-item">
+          <div class="partner-logo">
+            <img src="https://us.123rf.com/450wm/mininyxdoodle/mininyxdoodle2201/mininyxdoodle220100082/192051183-bored-ape-yacht-club-nft-logo-white-monkey-skull-mascot-isolated-on-black-background-flat-vector.jpg" alt="BAYC">
+          </div>
+          <span>Bored Ape</span>
+        </div>
+        
+        <div class="partner-item">
+          <div class="partner-logo">
+            <img src="https://www.infiniteblocktech.com/img/cryptopunk-clone/nft-crypto-clone.webp" alt="Punks">
+          </div>
+          <span>CryptoPunks</span>
+        </div>
+        
+        <div class="partner-item">
+          <div class="partner-logo">
+            <img src="https://coin-images.coingecko.com/nft_contracts/images/104/large/mayc.png?1707287200" alt="Mutant">
+          </div>
+          <span>Mutant Ape</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="selectedCollection" class="gallery-overlay">
+    <div class="close-btn" (click)="closeAlbum()">✕</div>
+    
+    <div class="gallery-content">
+      <div class="side-list">
+        <div *ngFor="let nft of selectedCollection" 
+             class="list-item" 
+             [class.active]="selectedNft?.id === nft.id"
+             (click)="selectNft(nft)">
+          <img [src]="nft.image">
+          <div class="item-meta">
+            <span class="n">{{ nft.name }}</span>
+            <span class="p">{{ nft.price }} VENOM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="main-preview" *ngIf="selectedNft">
+        <div class="preview-scroll-container">
+          <div class="preview-card">
+            <div class="img-box">
+              <img [src]="selectedNft.image">
+            </div>
+            <div class="details-box">
+              <h3>{{ selectedNft.name }}</h3>
+              <div class="price-tag">{{ selectedNft.price }} VENOM</div>
+              <p class="desc">{{ selectedNft.description }}</p>
+              <button class="action-btn">Collect Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

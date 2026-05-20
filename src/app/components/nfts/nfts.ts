@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { NftService } from '../../service';
 import { Cards } from '../cards/cards';
@@ -8,7 +9,7 @@ import { Observable, BehaviorSubject, combineLatest, map } from 'rxjs';
 @Component({
   selector: 'app-nfts',
   standalone: true,
-  imports: [CommonModule, Cards],
+  imports: [CommonModule, Cards, RouterLink ],
   templateUrl: './nfts.html',
   styleUrls: ['./nfts.css']
 })

@@ -1,1 +1,130 @@
-<p>blog works!</p>
+<div class="blog-page">
+  <div class="glow-bg"></div>
+  
+  <header class="blog-hero">
+    <div class="hero-content">
+      <div class="green-tags">
+        <span>Innovation</span><span>Scalability</span><span>Venom</span>
+      </div>
+      <h1 class="glow-text">VENOM INSIGHTS</h1>
+      <p>The gateway to the future of decentralized technology.</p>
+    </div>
+  </header>
+
+  <div class="blog-grid">
+    <div class="blog-card" #c1 (mouseenter)="c1.classList.add('active')" (mouseleave)="c1.classList.remove('active')">
+      <div class="card-glass"></div>
+      <div class="card-inner">
+        <div class="icon-wrap pulse"><i class="bi bi-terminal"></i></div>
+        <h3>T-Sol Mastery</h3>
+        <p>Learn how to optimize your smart contracts for the Venom ecosystem.</p>
+        <span class="green-link explore">Read Update <span>→</span></span>
+      </div>
+      <div class="neon-line t"></div><div class="neon-line r"></div>
+      <div class="neon-line b"></div><div class="neon-line l"></div>
+    </div>
+
+    <div class="blog-card" #c2 (mouseenter)="c2.classList.add('active')" (mouseleave)="c2.classList.remove('active')">
+      <div class="card-glass"></div>
+      <div class="card-inner">
+        <div class="icon-wrap pulse"><i class="bi bi-rocket-takeoff"></i></div>
+        <h3>Mainnet Launch</h3>
+        <p>A new era begins. Everything you need to know about the transition.</p>
+        <span class="green-link explore">Read Update <span>→</span></span>
+      </div>
+      <div class="neon-line t"></div><div class="neon-line r"></div>
+      <div class="neon-line b"></div><div class="neon-line l"></div>
+    </div>
+
+    <div class="blog-card" #c3 (mouseenter)="c3.classList.add('active')" (mouseleave)="c3.classList.remove('active')">
+      <div class="card-glass"></div>
+      <div class="card-inner">
+        <div class="icon-wrap pulse"><i class="bi bi-cpu"></i></div>
+        <h3>Sharding Power</h3>
+        <p>How Venom handles millions of transactions with dynamic sharding.</p>
+        <span class="green-link explore">Read Update <span>→</span></span>
+      </div>
+      <div class="neon-line t"></div><div class="neon-line r"></div>
+      <div class="neon-line b"></div><div class="neon-line l"></div>
+    </div>
+  </div>
+
+  <section class="info-section">
+    <h2 class="main-title">LIMITLESS POSSIBILITIES WITH VENOM</h2>
+    
+    <div class="info-container">
+      <div class="info-menu">
+        <div class="menu-item" [class.active]="activeTab === 'innovation'" (click)="setTab('innovation')">
+          Innovation <div class="dot" *ngIf="activeTab === 'innovation'"></div>
+        </div>
+        <div class="menu-item" [class.active]="activeTab === 'technology'" (click)="setTab('technology')">
+          Technology <div class="dot" *ngIf="activeTab === 'technology'"></div>
+        </div>
+        <div class="menu-item" [class.active]="activeTab === 'experience'" (click)="setTab('experience')">
+          Experience <div class="dot" *ngIf="activeTab === 'experience'"></div>
+        </div>
+      </div>
+
+      <div class="info-content">
+        <div class="image-box">
+          <img [src]="infoData[activeTab].image" [alt]="activeTab">
+          <div class="img-glow"></div>
+        </div>
+        
+        <div class="text-box">
+          <h3>{{ infoData[activeTab].title }}</h3>
+          <p>{{ infoData[activeTab].text }}</p>
+          <a href="#" class="learn-more-btn">Learn More</a>
+          <div class="info-footer">
+            <span>{{ infoData[activeTab].date }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="testimonials-section">
+  <div class="testimonials-wrapper">
+    <div class="testimonials-header">
+      <h2 class="voices-title">VOICES OF THE <br> FUTURE</h2>
+      <div class="title-line"></div>
+      <p class="voices-desc">
+        Here, you'll hear firsthand from users, pioneers, and tech enthusiasts 
+        who are shaping the next generation of virtual reality and futuristic technology.
+      </p>
+    </div>
+
+    <div class="testimonials-list">
+      <div class="testimonial-card">
+        <div class="card-text">
+          <p>"NeoVision completely transformed the way I interact with virtual reality."</p>
+          <span class="user-name">Jamie Rizaki</span>
+        </div>
+        <div class="user-avatar">
+          <img src="https://i.pravatar.cc/150?u=james" alt="Jamie">
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="card-text">
+          <p>"Our team has adopted NeoVision's VR collaboration tools."</p>
+          <span class="user-name">Mark Trevor</span>
+        </div>
+        <div class="user-avatar">
+          <img src="https://i.pravatar.cc/150?u=samantha" alt="Samantha">
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="card-text">
+          <p>"I've been gaming in VR for years, but NeoVision's technology is unmatched."</p>
+          <span class="user-name">Samantha Leonardo</span>
+        </div>
+        <div class="user-avatar">
+          <img src="https://i.pravatar.cc/150?u=mark" alt="k">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>

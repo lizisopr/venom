@@ -1,0 +1,88 @@
+<div class="dashboard-wrapper">
+  <div class="auth-card glass" *ngIf="!isAuthorized">
+    <div class="lock-icon">🔒︎</div>
+    <h2>Admin Access</h2>
+    <p>Please enter the security code to manage NFTs</p>
+    
+    <div class="input-group">
+      <input 
+        type="password" 
+        [(ngModel)]="password" 
+        placeholder="••••••••"
+        (keyup.enter)="login()"
+      >
+    </div>
+    
+    <button class="unlock-btn" (click)="login()">
+      Unlock Dashboard
+    </button>
+    
+    <a routerLink="/nfts" class="back-link">← Back to Marketplace</a>
+  </div>
+
+  <div class="admin-panel glass" *ngIf="isAuthorized">
+    <div class="panel-header">
+      <h2>Create New NFT</h2>
+      <button class="logout-btn" (click)="isAuthorized = false">Logout</button>
+    </div>
+
+    <form class="nft-form" (ngSubmit)="onSubmit()">
+      <div class="form-grid">
+        <div class="field">
+          <label>NFT Name</label>
+          <input [(ngModel)]="newNft.name" name="name" placeholder="e.g. Venom Ape #777" required>
+        </div>
+
+        <div class="field">
+          <label>Collection</label>
+          <select [(ngModel)]="newNft.collection" name="collection">
+            <option value="Venom Apes">Venom Apes</option>
+            <option value="CryptoPunks">CryptoPunks</option>
+            <option value="Azuki">Azuki</option>
+            <option value="Mutant Ape Yacht Club">Mutant Ape</option>
+            <option value="Bored Ape Yacht Club">Bored Ape</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Price (VENOM)</label>
+          <input [(ngModel)]="newNft.price" name="price" type="number" placeholder="0.00" required>
+        </div>
+
+        <div class="field">
+          <label>Rarity Level</label>
+          <select [(ngModel)]="newNft.rarity" name="rarity">
+            <option value="Common">Common</option>
+            <option value="Rare">Rare</option>
+            <option value="Epic">Epic</option>
+            <option value="Legendary">Legendary</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field full-width">
+        <label>Image URL</label>
+        <input [(ngModel)]="newNft.image" name="image" placeholder="https://image-link.png" required>
+      </div>
+
+      <button type="submit" class="submit-post-btn">
+        Post to Marketplace
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="admin-panel glass" *ngIf="isAuthorized">
+  <hr style="margin: 100px 0; opacity: 0.1;">
+ <h3>Manage Existing NFTs</h3>
+  <div class="manage-list">
+    <div class="list-item" *ngFor="let nft of nfts">
+      <div class="item-info">
+        <img [src]="nft.image" width="40" style="border-radius: 5px;">
+        <span>{{ nft.name }}</span>
+        <p class="collection">{{ nft.collection }}</p>
+      </div>
+      <button class="delete-btn" (click)="onDelete(nft.id)">Delete</button>
+    </div>
+  </div>
+</div>

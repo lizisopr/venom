@@ -200,8 +200,9 @@ input[type="range"] {
 
 .nft-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 50px;
+  grid-template-columns: repeat(3, 1fr); 
+  gap: 25px;
+  padding: 20px;
 }
 
 app-card {
@@ -209,13 +210,16 @@ app-card {
 }
 
 .nft-card {
+  width: 100%; 
+  background: transparent;
+  border-radius: 16px;
+  padding: 15px;
   position: relative;
-  background: #0a0a0a;
-  border-radius: 15px;
-  padding: 12px;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: 0 0 15px rgba(0, 210, 255, 0.15), inset 0 0 10px rgba(0, 210, 255, 0.05);
   border: 1.5px solid rgba(0, 210, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.1), inset 0 0 10px rgba(0, 210, 255, 0.05);
+  cursor: pointer;
+  box-sizing: border-box; 
 }
 
 .nft-card.legendary {
@@ -308,21 +312,58 @@ app-card {
   background: var(--venom);
 }
 
+.nft-footer-actions {
+  margin-top: auto;
+  padding: 20px 0;
+  display: flex;
+  justify-content: center;
+}
 
-@media (max-width: 1200px) {
-  .nft-page-container {
+.dash-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dash-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dash-btn:hover {
+  background: #00ffcc;
+  color: black;
+  border-color: #00ffcc;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.3);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 768px){
+    .nft-page-container {
+        padding: 100px 40px;
+    }
+      .nft-page-container {
     padding: 40px 20px;
     flex-direction: column;
   }
   .sidebar-filters {
     width: 100%;
+    margin-top: 30px;
     position: relative;
     top: 0;
   }
-}
-
-@media (max-width: 768px){
-    .nft-page-container{
-        padding: 60px;
+    .nft-grid {
+        grid-template-columns: 1fr;
+    }
+    .sidebar-filters {
+        padding: 20px;
     }
 }
